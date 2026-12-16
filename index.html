@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cherry's early exit</title>
-<meta name="claude:search" content="A cute top-down stealth game. Cherry sneaks out of her office, through the cubicles and the lobby, to leave work early without a coworker spotting her. Dodge sight cones, hide in potted plants, ring desk phones as a distraction and collect cherries over three levels, and outrun Dave, the office creep who gives chase. Colourful cartoon look in pink, teal and cherry red; plays with keyboard or touch. Like a tiny Metal Gear in an office.">
+<meta name="claude:search" content="A cute top-down stealth game. Cherry sneaks out of her office, through the cubicles and the lobby, to leave work early without a coworker spotting her. Dodge sight cones, hide in potted plants, ring desk phones as a distraction and collect cherries over three levels, and outrun Dave the creep and Candace the menace, who give chase. Colourful cartoon look in pink, teal and cherry red; plays with keyboard or touch. Like a tiny Metal Gear in an office.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -90,7 +90,7 @@ summary::-webkit-details-marker{display:none}
 {
 /* ---------- Easy things to personalise ---------- */
 const LOOK = {hair:'#f0c05a', eyes:'#2f8fe0', skin:'#fbdcc6', top:'#7cc6e8', long:true};   // Cherry's default look
-const ENDING = 'Dave is still checking the potted plants. The evening is all yours, Cherry.';  // last line of the game
+const ENDING = 'Dave is still checking the potted plants. Candace is typing a very long email. The evening is all yours, Cherry.';  // last line of the game
 
 /*LOGIC*/
 // # wall  x cubicle wall  d desk  D desk with phone  t table  s sofa  w cooler  r printer
@@ -115,7 +115,7 @@ const LEVELS=[
 guards:[
  {who:'chatty',pts:[[22,1],[22,12],[6,12],[6,1]],at:[10,1]},
  {who:'typist',at:[17,9],looks:[[UP,3.6],[DN,1.7]]}]},
-{name:'The bullpen', tip:'Ugh, Dave. If his purple cone finds you, he gives chase. Outrun him or hide in a plant.', map:[
+{name:'The bullpen', tip:'Ugh. Dave (purple) and Candace (blue) chase you on sight. Outrun them or hide in a plant.', map:[
 '##############################',
 '#............................#',
 '#S.xxxxx..xxxxx..xxxxx..xxxxx#',
@@ -136,12 +136,13 @@ guards:[
 '##############################'],
 guards:[
  {who:'chatty',pts:[[23,1],[23,5],[8,5],[8,1]],at:[14,1]},
+ {who:'candace',pts:[[22,15],[22,5]],at:[22,8]},
  {who:'intern',pts:[[27,10],[2,10]],at:[16,10]},
  {who:'dave',pts:[[15,15],[15,5]],at:[15,8]},
  {who:'boss',pts:[[9,15],[27,15]],at:[24,15]},
  {who:'typist',at:[5,4],looks:[[UP,3.4],[DN,1.6]]},
  {who:'typist',at:[12,9],looks:[[DN,1.6],[UP,3.8]]}]},
-{name:'The lobby', tip:'Last stretch, and Dave is down here too. The glass doors are at the bottom left.', map:[
+{name:'The lobby', tip:'Last stretch, with Candace and Dave on the prowl. The glass doors are at the bottom left.', map:[
 '############################',
 '#S....#.........#..........#',
 '#.....#.tttt..*.#..dD...p..#',
@@ -160,7 +161,7 @@ guards:[
 '#.........p....p...........#',
 '####EE######################'],
 guards:[
- {who:'chatty',pts:[[25,7],[25,10],[1,10],[1,7]],at:[12,7]},
+ {who:'candace',pts:[[25,7],[25,10],[1,10],[1,7]],at:[12,7]},
  {who:'boss',pts:[[19,4],[19,10],[19,4],[24,4]],at:[22,4]},
  {who:'dave',pts:[[2,14],[25,14]],at:[18,14]},
  {who:'typist',at:[12,12],looks:[[UP,3.2],[DN,1.8],[LT,1.6]]},
@@ -171,7 +172,8 @@ const CAST={
  intern:{speed:1.9,range:4,half:.45,look:{hair:'#2c2433',skin:'#b97a50',top:'#f07a3c',style:'short',glasses:1},says:['"Oh! Could you show me the printer again?"','"Hi Cherry! Where are we going?"']},
  reply:{speed:1.5,range:4.6,half:.5,look:{hair:'#7a4a2b',skin:'#eab990',top:'#2f9aa0',style:'short',beard:1},says:['"Did you see my email about the email?"','"Circling back, since you\'re right here."']},
  boss:{speed:1.45,range:5.2,half:.52,look:{hair:'#8b8790',skin:'#f0bb9c',top:'#39324f',style:'bald',tie:1},says:['"Cherry! Perfect. Quick sync?"','"Heading to the 4 o\'clock? So am I."']},
- dave:{speed:1.6,run:2.5,range:4.8,half:.5,look:{hair:'#4a3420',skin:'#eeb894',top:'#a9b53c',style:'short',stache:1,glasses:1},says:['"Leaving already? I\'ll walk you to your car."','"I saved you the seat next to mine. Again."','"Did you get my seven messages?"']},
+ dave:{name:'Dave',cone:'#9b4dff66',ink:'#6a22c4',speed:1.6,run:2.5,range:4.8,half:.5,look:{hair:'#4a3420',skin:'#eeb894',top:'#a9b53c',style:'short',stache:1,glasses:1},says:['"Leaving already? I\'ll walk you to your car."','"I saved you the seat next to mine. Again."','"Did you get my seven messages?"']},
+ candace:{name:'Candace',cone:'#2f7bff66',ink:'#1c4fc4',speed:1.7,run:2.5,range:4.8,half:.5,look:{hair:'#231b2e',skin:'#f3cdb4',top:'#2f5fe0',style:'bob',brows:1,lips:1},says:['"Leaving early? I\'m telling EVERYONE."','"I timed your lunch, you know."','"This is going straight in my spreadsheet."']},
  typist:{speed:0,range:3.8,half:.5,look:{hair:'#43221d',skin:'#8f5a3a',top:'#e2577c',style:'bob',glasses:1},says:['"Is that your coat? Are you LEAVING?"','"Ooh, snack run? Get me something."']}
 };
 const solidCh=c=>'#xdDtswr'.includes(c), opaque=c=>c==='#'||c==='x';
@@ -208,7 +210,7 @@ function route(S,a,b){ // shortest tile path
   const out=[];for(let c=e;c!==-1;c=prev.get(c))out.unshift({x:c%W+.5,y:(c/W|0)+.5});
   return out;
 }
-function chase(S,g,dt){ // Dave only: follow Cherry until he loses her
+function chase(S,g,dt){ // Dave and Candace: follow Cherry until they lose her
   const p=S.p,d=near(g,p);
   g.chase=g.sees?2.5:g.chase-dt;
   if(g.chase<=0||(S.hidden&&d>1.2)){g.chase=0;g.task={path:[],hold:2,at:{x:p.x,y:p.y}};return}
@@ -264,7 +266,8 @@ function tick(S,ix,iy,dt){ // returns events
   for(const g of S.guards){stepGuard(S,g,dt);
     g.sees=!S.hidden&&sees(S,g,p.x,p.y);
     if(g.run){
-      if(g.sees&&!(g.chase>0)){g.chase=2.5;g.task=null;ev.push('dave')}
+      g.notice=g.sees?(g.notice||0)+dt:0; // a brief glimpse is not enough to start a chase
+      if(g.notice>.22&&!(g.chase>0)){g.chase=2.5;g.task=null;ev.push('chase')}
       if(near(g,p)<.6&&(g.chase>0||g.sees)){S.by=g;ev.push('caught')}
     }else if(g.sees){const r=2.3-1.3*Math.min(1,near(g,p)/g.range);if(r>rate){rate=r;spot=g}}}
   if(spot){if(S.sus===0)ev.push('spot');S.sus=Math.min(1,S.sus+rate*dt);S.by=spot}else S.sus=Math.max(0,S.sus-.6*dt);
@@ -289,7 +292,7 @@ function tone(f,d=.12,type='triangle',v=.12,at=0,to=f){if(!ac||!sound)return;con
   o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
 function wake(){try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()?.catch?.(()=>{})}catch{}}
-const fx={cherry(){tone(660);tone(990,.18,'triangle',.12,.08)},hide(){tone(300,.15,'sine',.12,0,160)},dave(){[220,233,220,233].forEach((f,i)=>tone(f,.12,'sawtooth',.07,i*.11))},spot(){tone(520,.16,'square',.05,0,780)},
+const fx={cherry(){tone(660);tone(990,.18,'triangle',.12,.08)},hide(){tone(300,.15,'sine',.12,0,160)},chase(){[220,233,220,233].forEach((f,i)=>tone(f,.12,'sawtooth',.07,i*.11))},spot(){tone(520,.16,'square',.05,0,780)},
  caught(){[392,370,349,262].forEach((f,i)=>tone(f,.22,'sawtooth',.06,i*.15))},ring(){for(let i=0;i<14;i++)tone(i%2?1180:980,.05,'square',.04,i*.055+(i>6?.5:0))},
  exit(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.11))}};
 const TUNE=[110,0,165,0,131,0,165,156,147,0,196,0,165,0,123,0];
@@ -336,6 +339,8 @@ function person(x,y,s,k,dir,walk=0,moving=false,o={}){
     else line(.022,'#8d2740',()=>{const m=side?.2:0;c.moveTo(m-.04,-.665);c.quadraticCurveTo(m,-.63,m+.04,-.665)});
     if(k.beard)path(P(side?'M-.1 -.7Q.1 -.64 .28 -.68Q.22 -.49 .02 -.51Q-.1 -.56 -.1 -.7':'M-.28 -.72Q-.12 -.68 0 -.7Q.12 -.68 .28 -.72Q.22 -.48 0 -.48Q-.22 -.48 -.28 -.72'),k.hair);
     if(k.stache)path(P(side?'M.08 -.7Q.2 -.74 .3 -.67Q.2 -.66 .1 -.66Z':'M0 -.71Q.13 -.74 .17 -.64Q.08 -.67 0 -.67Q-.08 -.67 -.17 -.64Q-.13 -.74 0 -.71'),k.hair);
+    if(k.lips)el(side?.2:0,-.65,.045,.024,'#d81e4a');
+    if(k.brows)line(.032,k.hair,()=>{for(const e of ex){const d=side||e>0?1:-1;c.moveTo(e-d*.06,-.85);c.lineTo(e+d*.075,-.9)}});
     if(k.glasses)line(.022,'#2d1620',()=>{for(const e of ex){c.moveTo(e+.085,-.77);c.arc(e,-.77,.085,0,7)}if(!side){c.moveTo(-.035,-.77);c.lineTo(.035,-.77)}});
   }
   const h=k.hair,hi=shade(h,.14);
@@ -381,7 +386,7 @@ function drawWorld(){
   // sight cones
   for(const g of S.guards){c.beginPath();c.moveTo(X(g.x),Y(g.y));
     for(let i=0;i<=26;i++){const a=g.a-g.half+g.half*2*i/26,dx=Math.cos(a),dy=Math.sin(a);let d=0;while(d<g.range&&!opaque(cell(S,g.x+dx*d,g.y+dy*d)))d+=.08;c.lineTo(X(g.x+dx*d),Y(g.y+dy*d))}
-    c.closePath();c.fillStyle=g.sees||g.chase>0?'#e8123f80':g.run?'#9b4dff66':'#fff04a99';c.fill();c.lineWidth=2;c.strokeStyle=g.sees||g.chase>0?'#b00f36':g.run?'#6a22c4':'#c98a00';c.stroke()}
+    c.closePath();c.fillStyle=g.sees||g.chase>0?'#e8123f80':g.cone||'#fff04a99';c.fill();c.lineWidth=2;c.strokeStyle=g.sees||g.chase>0?'#b00f36':g.ink||'#c98a00';c.stroke()}
   const items=[];
   for(let y=y0;y<y1;y++){
     for(let x=x0;x<x1;x++){const ch=S.map[y][x],a=X(x),b=Y(y),dn=S.map[y+1]?.[x]??'#';
@@ -390,7 +395,7 @@ function drawWorld(){
       if(ch==='p')items.push([y+.8,()=>plant(a+T/2,b+T*.85,T,true)])}}
   for(const k of S.cherries)if(!k.got)items.push([k.y,()=>{const b=RM?0:Math.sin(now*3+k.x)*.06;el(X(k.x),Y(k.y+.25),T*.2,T*.07,'#4a0a2238');cherries(X(k.x),Y(k.y-.1+b),T*.62)}]);
   for(const g of S.guards)items.push([g.y,()=>{person(X(g.x),Y(g.y+.3),T,g.look,dirOf(g.a),g.walk,g.moving,{wide:g.sees||g.chase>0});
-    if(g.run){c.font=`800 ${Math.max(13,T*.24)}px Nunito,sans-serif`;c.textAlign='center';const w=c.measureText('Dave').width+10,b=Y(g.y+.36);rr(X(g.x)-w/2,b,w,Math.max(18,T*.32),6,'#6a22c4');c.fillStyle='#fff';c.fillText('Dave',X(g.x),b+Math.max(14,T*.245))}
+    if(g.name){c.font=`800 ${Math.max(13,T*.24)}px Nunito,sans-serif`;c.textAlign='center';const w=c.measureText(g.name).width+10,b=Y(g.y+.36);rr(X(g.x)-w/2,b,w,Math.max(18,T*.32),6,g.ink);c.fillStyle='#fff';c.fillText(g.name,X(g.x),b+Math.max(14,T*.245))}
     const m=g.sees||g.chase>0?'!':g.task&&!g.task.back?'?':'';if(m){c.font=`${T*.6}px "Lilita One",sans-serif`;c.textAlign='center';c.lineWidth=T*.1;c.strokeStyle='#fff';c.strokeText(m,X(g.x),Y(g.y-1.08));c.fillStyle=m==='!'?'#d81e4a':'#1f7278';c.fillText(m,X(g.x),Y(g.y-1.08))}}]);
   const p=S.p,chased=S.guards.some(g=>g.chase>0),safe=S.hidden&&!chased;
   items.push([safe?p.y+.8:p.y,()=>(safe?ghost:person)(X(p.x),Y(p.y+.3),T,look,p.dir,p.walk,p.moving,{her:1,noShadow:safe,wide:S.sus>0||chased})]);
@@ -439,7 +444,7 @@ function drawTitle(){
   c.fillStyle='#7d1233';c.fillRect(0,H*.56,W,H);
   // coworker a few cubes back
   const px=W*.5+Math.max(u*1.7,W*.24);person(Math.min(px,W-u*.45),wall+u*.35,u*1.25,CAST.dave.look,1,0,false,{noShadow:1,wide:1});
-  person(Math.max(W*.5-Math.max(u*1.7,W*.24),u*.45),wall+u*.4,u*1.15,CAST.chatty.look,1,0,false,{noShadow:1});
+  person(Math.max(W*.5-Math.max(u*1.7,W*.24),u*.45),wall+u*.4,u*1.15,CAST.candace.look,3,0,false,{noShadow:1,wide:1});
   const b=RM?0:Math.sin(now*1.6)*u*.06;
   person(W*.5,wall+u*1.3+b,u*2.5,look,0,0,false,{her:1,noShadow:1,wide:Math.sin(now*.7)>.6});
   // cubicle wall she hides behind
@@ -471,10 +476,10 @@ function pause(){if(mode==='play')card('pause','Taking five','Nobody has noticed
 const total=LEVELS.reduce((a,l)=>a+l.map.join('').split('*').length-1,0);
 function event(e){
   if(e==='spot')return fx.spot();
-  if(e==='dave'){fx.dave();pops.push({x:S.p.x,y:S.p.y,s:'Run!',t:now});return}
+  if(e==='chase'){fx.chase();pops.push({x:S.p.x,y:S.p.y,s:'Run!',t:now});return}
   if(e==='hide')return fx.hide();
   if(e==='cherry'){fx.cherry();pops.push({x:S.p.x,y:S.p.y,s:'+1',t:now});return hud()}
-  if(e==='caught'){fx.caught();run.caught++;run.time+=S.t;const g=CAST[S.by.who],n=S.n;return card('caught',g.run?'Dave got you!':'Caught!',g.says[run.caught%g.says.length],'Try again',()=>begin(n),'Back to title',title)}
+  if(e==='caught'){fx.caught();run.caught++;run.time+=S.t;const g=CAST[S.by.who],n=S.n;return card('caught',g.name?g.name+' got you!':'Caught!',g.says[run.caught%g.says.length],'Try again',()=>begin(n),'Back to title',title)}
   if(e==='exit'){fx.exit();run.time+=S.t;const got=S.cherries.filter(k=>k.got).length;run.cherries+=got;const n=S.n+1;
     if(n<LEVELS.length){store.set('level',n);return card('next',"Nobody saw a thing",`${got} of ${S.cherries.length} cherries picked up. Next: ${LEVELS[n].name.toLowerCase()}.`,'Keep going',()=>begin(n))}
     store.set('level',0);return card('end','Freedom!',ENDING,'Play again',()=>begin(0,true),'Back to title',title,[[clock(run.time),'out the door'],[`${run.cherries}/${total}`,'cherries'],[run.caught,run.caught===1?'time caught':'times caught']])}

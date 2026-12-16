@@ -1,6 +1,6 @@
 # Cherry's early exit
 
-A tiny stealth game. It's 3:40, the work is done, and Cherry has to slip past the whole office (and Dave) to go home early.
+A tiny stealth game. It's 3:40, the work is done, and Cherry has to slip past the whole office (plus Dave the creep and Candace the menace) to go home early.
 
 Play: https://braden-develops.github.io/cherry-escape/
 
