@@ -89,7 +89,7 @@ summary::-webkit-details-marker{display:none}
 <script>
 {
 /* ---------- Easy things to personalise ---------- */
-const LOOK = {hair:'#5a2418', skin:'#f3c3a1', top:'#ffd84d', long:true};   // Cherry's default look
+const LOOK = {hair:'#f0c05a', eyes:'#2f8fe0', skin:'#fbdcc6', top:'#7cc6e8', long:true};   // Cherry's default look
 const ENDING = 'Dave is still checking the potted plants. The evening is all yours, Cherry.';  // last line of the game
 
 /*LOGIC*/
@@ -312,19 +312,24 @@ function person(x,y,s,k,dir,walk=0,moving=false,o={}){
   if(!o.noShadow)el(0,0,.3,.1,'#4a0a2238');
   for(const q of[-1,1]){const lx=side?sw*q*1.2:.1*q;rr(lx-.065,-.2-(side?0:Math.max(0,sw*q)),.13,.2,.05,o.her?'#3b3a66':'#3a3346')}
   c.translate(0,-bob);
-  if(o.her&&k.long&&!up)path(P('M-.34 -.85Q-.42 -.4 -.3 -.3Q0 -.2 .3 -.3Q.42 -.4 .34 -.85Z'),shade(k.hair,-.18));
+  if(o.her&&!up&&!side)rr(-.27,-.5,.54,.36,.1,'#7d1233');
+  if(o.her&&k.long&&!up)path(P(side?'M-.34 -.85Q-.46 -.42 -.37 -.28Q-.18 -.2 -.02 -.34L.02 -.8Z':'M-.34 -.85Q-.42 -.4 -.3 -.3Q0 -.2 .3 -.3Q.42 -.4 .34 -.85Z'),shade(k.hair,-.18));
   path(P('M-.17 -.52Q0 -.58 .17 -.52L.23 -.16Q0 -.08 -.23 -.16Z'),k.top);
   path(P('M.06 -.54Q.12 -.55 .17 -.52L.23 -.16Q.17 -.12 .1 -.12Z'),shade(k.top,-.14));
   if(!up&&!side&&o.her){path(P('M-.06 -.54L.06 -.54L.05 -.12L-.05 -.12Z'),'#fff')}
   if(k.tie&&!up)path(P('M-.04 -.54L.04 -.54L.05 -.28L0 -.22L-.05 -.28Z'),'#d81e4a');
   for(const q of side?[0]:[-1,1]){c.save();c.translate(q*.2,-.47);c.rotate(side?sw*5:-q*.25+sw*2);rr(-.05,0,.1,.25,.05,shade(k.top,-.08));el(0,.26,.05,.05,k.skin);c.restore()}
   if(k.mug&&!up){rr(.2,-.36,.13,.13,.03,'#fff');}
-  if(o.her&&!up){line(.03,'#a3163f',()=>{c.moveTo(-.12,-.53);c.lineTo(-.22,-.25)});rr(-.34,-.3,.2,.18,.04,'#a3163f')}
+  if(o.her&&side){rr(-.43,-.53,.28,.4,.09,'#a3163f');rr(-.47,-.34,.14,.18,.05,'#c92a55');line(.045,'#7d1233',()=>{c.moveTo(-.12,-.53);c.quadraticCurveTo(.1,-.42,-.1,-.24)})}
+  else if(o.her&&!up)for(const q of[-1,1])line(.05,'#a3163f',()=>{c.moveTo(q*.12,-.54);c.lineTo(q*.14,-.26)});
   // head
   el(0,-.8,.31,.29,k.skin);
   if(!up){
     const ex=side?[.16]:[-.12,.12],open=o.wide?.065:.048;
-    for(const e of ex){if(o.wide)el(e,-.77,.075,.085,'#fff');el(e,-.77,open*.8,open*1.15,'#2d1620');el(e+.015,-.79,.014,.014,'#fff')}
+    if(o.her)for(const e of ex){const q=o.wide?1.12:1,d=side||e>0?1:-1;
+      el(e,-.77,.078*q,.092*q,'#fff');el(e,-.765,.062*q,.078*q,k.eyes);el(e,-.765,.03*q,.042*q,'#16243f');el(e+.022,-.797,.021,.023,'#fff');
+      const t=-.77-.092*q;line(.02,'#5a3524',()=>{c.moveTo(e-d*.055,t+.012);c.quadraticCurveTo(e+d*.015,t-.03,e+d*.08,t+.06);c.lineTo(e+d*.112,t+.055)})}
+    else for(const e of ex){if(o.wide)el(e,-.77,.075,.085,'#fff');el(e,-.77,open*.8,open*1.15,'#2d1620');el(e+.015,-.79,.014,.014,'#fff')}
     if(side)el(.2,-.69,.05,.03,'#f0718a88');else{el(-.19,-.69,.05,.03,'#f0718a88');el(.19,-.69,.05,.03,'#f0718a88')}
     if(o.wide)el(side?.2:0,-.645,.028,.034,'#8d2740');
     else line(.022,'#8d2740',()=>{const m=side?.2:0;c.moveTo(m-.04,-.665);c.quadraticCurveTo(m,-.63,m+.04,-.665)});
@@ -340,6 +345,7 @@ function person(x,y,s,k,dir,walk=0,moving=false,o={}){
     if(k.style!=='short')for(const q of[-1,1])path(P(`M${.3*q} -.95Q${.4*q} -.7 ${.33*q} -.52Q${.24*q} -.5 ${.26*q} -.62Q${.29*q} -.78 ${.22*q} -.92Z`),h)}
   if(k.style==='bun')el(side?-.12:0,-1.2,.13,.12,h);
   if(k.style!=='bald')line(.03,hi,()=>{c.moveTo(-.2,-1.02);c.quadraticCurveTo(-.06,-1.1,.08,-1.08)});
+  if(o.her&&up){rr(-.21,-.56,.42,.44,.11,'#a3163f');rr(-.15,-.33,.3,.17,.05,'#c92a55');line(.022,'#ffd84d',()=>{c.moveTo(-.1,-.28);c.lineTo(.1,-.28)});line(.03,'#7d1233',()=>{c.moveTo(-.06,-.56);c.quadraticCurveTo(0,-.64,.06,-.56)})}
   if(o.her)cherries(side?-.08:.22,-1,.2);
   c.restore();
 }
@@ -488,7 +494,7 @@ $('c1').onclick=()=>{wake();act1()};$('c2').onclick=()=>act2();
 function showSound(){$('waves').style.display=sound?'':'none';$('mute').setAttribute('aria-pressed',sound)}
 $('mute').onclick=()=>{sound=!sound;store.set('sound',sound);showSound();$('mute').blur()};showSound();
 
-const OPT={hair:['Hair',['#5a2418','#2a1a1e','#a8642c','#f0c05a','#c73a2b','#e2577c']],skin:['Skin',['#fbdcc6','#f3c3a1','#d99a6c','#a9683f','#6f412a']],top:['Cardigan',['#ffd84d','#ff8fa8','#7cc6e8','#8b5fc0','#f07a3c']],long:['Length',[true,false]]};
+const OPT={hair:['Hair',['#5a2418','#2a1a1e','#a8642c','#f0c05a','#c73a2b','#e2577c']],eyes:['Eyes',['#2f8fe0','#3f9c63','#8a5a2c','#3a2018','#7d8794']],skin:['Skin',['#fbdcc6','#f3c3a1','#d99a6c','#a9683f','#6f412a']],top:['Cardigan',['#ffd84d','#ff8fa8','#7cc6e8','#8b5fc0','#f07a3c']],long:['Length',[true,false]]};
 function drawLook(){$('look').innerHTML=Object.entries(OPT).map(([k,[l,v]])=>`<div><span>${l}</span>${v.map((o,i)=>k==='long'?`<button class="len" data-k="long" data-i="${i}" aria-pressed="${look.long===o}" style="min-height:44px;padding:6px 16px;margin-right:6px;box-shadow:none;background:${look.long===o?'#ffd84d':'#fff'}">${o?'Long':'Short'}</button>`:`<button class="sw" data-k="${k}" data-i="${i}" aria-label="${l} ${i+1}" aria-pressed="${look[k]===o}"><i style="background:${o}"></i></button>`).join('')}</div>`).join('')}
 $('look').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,i}=b.dataset;look[k]=OPT[k][1][i];store.set('look',look);drawLook();$('look').querySelector(`[data-k=${k}][data-i="${i}"]`).focus()};
 drawLook();
