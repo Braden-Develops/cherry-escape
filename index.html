@@ -277,7 +277,8 @@ function tick(S,ix,iy,dt){ // returns events
 /*END*/
 
 /* ---------- Page state ---------- */
-const $=i=>document.getElementById(i), cv=$('cv'), c=cv.getContext('2d');
+const $=i=>document.getElementById(i), cv=$('cv'), main=cv.getContext('2d'), off=document.createElement('canvas').getContext('2d');
+let c=main; // drawing target, swapped briefly to draw see-through Cherry
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('cherry.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cherry.'+k,JSON.stringify(v))}catch{}}};
 let look={...LOOK,...store.get('look',{})}, mode='title', S=newLevel(0), run={time:0,cherries:0,caught:0}, W=0,H=0,now=0,tipT=0,ringT=0,pops=[];
@@ -349,6 +350,9 @@ function person(x,y,s,k,dir,walk=0,moving=false,o={}){
   if(o.her)cherries(side?-.08:.22,-1,.2);
   c.restore();
 }
+// Draw a person as one flat see-through figure, so body parts don't show through each other
+function ghost(x,y,s,...a){const d=main.getTransform().a,n=Math.ceil(s*2*d);off.canvas.width=off.canvas.height=n;off.setTransform(d,0,0,d,0,0);
+  c=off;person(s,s*1.7,s,...a);c=main;c.globalAlpha=.7;c.drawImage(off.canvas,x-s,y-s*1.7,n/d,n/d);c.globalAlpha=1}
 const shades={};
 function shade(h,a){return shades[h+a]??=(()=>{const n=parseInt(h.slice(1),16),t=a<0?0:255,m=Math.abs(a);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*m).toString(16).padStart(2,'0')).join('')})()}
 function plant(x,y,s,front){c.save();c.translate(x,y);c.scale(s,s);
@@ -388,7 +392,8 @@ function drawWorld(){
   for(const g of S.guards)items.push([g.y,()=>{person(X(g.x),Y(g.y+.3),T,g.look,dirOf(g.a),g.walk,g.moving,{wide:g.sees||g.chase>0});
     if(g.run){c.font=`800 ${Math.max(13,T*.24)}px Nunito,sans-serif`;c.textAlign='center';const w=c.measureText('Dave').width+10,b=Y(g.y+.36);rr(X(g.x)-w/2,b,w,Math.max(18,T*.32),6,'#6a22c4');c.fillStyle='#fff';c.fillText('Dave',X(g.x),b+Math.max(14,T*.245))}
     const m=g.sees||g.chase>0?'!':g.task&&!g.task.back?'?':'';if(m){c.font=`${T*.6}px "Lilita One",sans-serif`;c.textAlign='center';c.lineWidth=T*.1;c.strokeStyle='#fff';c.strokeText(m,X(g.x),Y(g.y-1.08));c.fillStyle=m==='!'?'#d81e4a':'#1f7278';c.fillText(m,X(g.x),Y(g.y-1.08))}}]);
-  const p=S.p;items.push([p.y,()=>person(X(p.x),Y(p.y+.3),T,look,p.dir,p.walk,p.moving,{her:1,wide:S.sus>0||S.guards.some(g=>g.chase>0)})]);
+  const p=S.p,chased=S.guards.some(g=>g.chase>0),safe=S.hidden&&!chased;
+  items.push([safe?p.y+.8:p.y,()=>(safe?ghost:person)(X(p.x),Y(p.y+.3),T,look,p.dir,p.walk,p.moving,{her:1,noShadow:safe,wide:S.sus>0||chased})]);
   items.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
   // phone that would ring
   const f=S.ringing||(S.rings&&mode==='play'?phoneFor(S):null);
@@ -397,6 +402,7 @@ function drawWorld(){
     if(r)for(const q of[1,2])line(T*.05,'#d81e4a',()=>{c.arc(a,b,T*(.3+q*.17),-.6,.6);c.moveTo(a-T*(.3+q*.17)*Math.cos(.6),b+T*(.3+q*.17)*Math.sin(.6));c.arc(a,b,T*(.3+q*.17),Math.PI-.6,Math.PI+.6)})}
   // suspicion bar over Cherry
   if(S.sus>0){const a=X(p.x)-T*.5,b=Y(p.y)-T*1.2;rr(a-2,b-2,T+4,T*.17+4,9,'#4a0a22');rr(a,b,Math.max(T*.17,T*S.sus),T*.17,7,S.sus>.6?'#ff3b5f':'#ffd84d')}
+  if(safe){const f=Math.max(15,T*.3);c.font=`${f}px "Lilita One",sans-serif`;c.textAlign='center';const w=c.measureText('Hidden').width+f*1.2,b=Y(p.y)-T*1.35-f*1.6;rr(X(p.x)-w/2,b,w,f*1.6,f*.8,'#1f7278');c.fillStyle='#fff';c.fillText('Hidden',X(p.x),b+f*1.15)}
   pops=pops.filter(q=>now-q.t<1);for(const q of pops){c.globalAlpha=1-(now-q.t);c.font=`${T*.42}px "Lilita One",sans-serif`;c.textAlign='center';c.lineWidth=T*.1;c.strokeStyle='#fff';const b=Y(q.y)-T*(1.1+(now-q.t)*.6);c.strokeText(q.s,X(q.x),b);c.fillStyle='#a3163f';c.fillText(q.s,X(q.x),b);c.globalAlpha=1}
 }
 const dirOf=a=>{a=wrap(a);return Math.abs(a)<.785?3:Math.abs(a)>2.356?1:a>0?0:2};
@@ -466,7 +472,7 @@ const total=LEVELS.reduce((a,l)=>a+l.map.join('').split('*').length-1,0);
 function event(e){
   if(e==='spot')return fx.spot();
   if(e==='dave'){fx.dave();pops.push({x:S.p.x,y:S.p.y,s:'Run!',t:now});return}
-  if(e==='hide'){fx.hide();pops.push({x:S.p.x,y:S.p.y,s:'Hidden',t:now});return}
+  if(e==='hide')return fx.hide();
   if(e==='cherry'){fx.cherry();pops.push({x:S.p.x,y:S.p.y,s:'+1',t:now});return hud()}
   if(e==='caught'){fx.caught();run.caught++;run.time+=S.t;const g=CAST[S.by.who],n=S.n;return card('caught',g.run?'Dave got you!':'Caught!',g.says[run.caught%g.says.length],'Try again',()=>begin(n),'Back to title',title)}
   if(e==='exit'){fx.exit();run.time+=S.t;const got=S.cherries.filter(k=>k.got).length;run.cherries+=got;const n=S.n+1;
